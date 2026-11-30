@@ -1,0 +1,12 @@
+{
+  "name": "Mashallah Pulao Kabab",
+  "short_name": "MPK",
+  "description": "Authentic Pakistani biryani, yakhni pulao and crispy chicken broast.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F7",
+  "theme_color": "#B51F27",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

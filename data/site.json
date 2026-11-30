@@ -1,0 +1,97 @@
+{
+  "brand": {
+    "name": "Mashallah",
+    "subName": "Pulao Kabab",
+    "fullName": "Mashallah Pulao Kabab",
+    "tagline": "Traditional Pakistani Restaurant",
+    "emoji": "🍛"
+  },
+
+  "seo": {
+    "title": "Mashallah Pulao Kabab | Authentic Pakistani Restaurant — Biryani, Pulao & Broast",
+    "description": "Enjoy authentic Pakistani biryani, traditional yakhni pulao and crispy chicken broast at Mashallah Pulao Kabab. Freshly made traditional food.",
+    "keywords": "Pakistani restaurant, biryani, yakhni pulao, chicken broast, Sindhi biryani, Mashallah Pulao Kabab",
+    "canonical": "",
+    "ogImage": "assets/images/menu-collage.png",
+    "locale": "en_PK"
+  },
+
+  "nav": [
+    { "label": "Home",    "href": "#hero" },
+    { "label": "Popular", "href": "#popular" },
+    { "label": "Menu",    "href": "#menu" },
+    { "label": "About",   "href": "#about" },
+    { "label": "Gallery", "href": "#gallery" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+
+  "hero": {
+    "eyebrow": "Traditional Pakistani Cuisine",
+    "headline": "Authentic Taste. Freshly Served.",
+    "body": "Enjoy delicious Pakistani biryani, traditional yakhni pulao and crispy chicken broast at Mashallah Pulao Kabab.",
+    "primaryCta":   { "label": "Explore Our Menu", "href": "#menu" },
+    "secondaryCta": { "label": "Contact Us",        "href": "#contact" },
+    "image": "assets/images/menu-collage.png",
+    "imageAlt": "A spread of traditional Pakistani biryani and pulao dishes",
+    "badge": "Fresh\nDaily"
+  },
+
+  "sections": {
+    "popular": {
+      "eyebrow":  "Customer Favourites",
+      "title":    "Popular Items",
+      "subtitle": "Our most-loved dishes, made fresh every day."
+    },
+    "menu": {
+      "eyebrow":  "What We Serve",
+      "title":    "Our Menu",
+      "subtitle": "Freshly prepared traditional Pakistani dishes."
+    },
+    "about": {
+      "eyebrow":  "Our Story",
+      "title":    "About Us",
+      "body":     "Mashallah Pulao Kabab brings traditional Pakistani food flavors together in one place. From aromatic biryani and delicious yakhni pulao to crispy chicken broast, we aim to serve satisfying food in a welcoming environment.",
+      "image":    "assets/images/menu-collage.png",
+      "imageAlt": "A delicious spread of Mashallah Pulao Kabab dishes",
+      "features": [
+        { "icon": "🌿", "text": "Fresh ingredients every day" },
+        { "icon": "🍽️", "text": "Traditional recipes" },
+        { "icon": "❤️",  "text": "Made with care" }
+      ]
+    },
+    "gallery": {
+      "eyebrow":  "Food Photography",
+      "title":    "Our Food",
+      "subtitle": "A look at the dishes we serve."
+    },
+    "contact": {
+      "eyebrow":  "Get In Touch",
+      "title":    "Contact & Location",
+      "subtitle": "We'd love to hear from you."
+    }
+  },
+
+  "gallery": [
+    { "src": "assets/images/menu-collage.png",        "alt": "Full menu spread",             "wide": true  },
+    { "src": "assets/images/chicken-tikka-biryani.png","alt": "Chicken Tikka Biryani",        "wide": false },
+    { "src": "assets/images/sindhi-biryani.png",       "alt": "Sindhi Biryani",               "wide": false },
+    { "src": "assets/images/chicken-yakhni-pulao.png", "alt": "Chicken Yakhni Pulao",         "wide": false },
+    { "src": "assets/images/broast-chicken.png",       "alt": "Crispy Broast Chicken",        "wide": false },
+    { "src": "assets/images/fresh-salad.png",          "alt": "Fresh Garden Salad",           "wide": false },
+    { "src": "assets/images/mint-yogurt.png",          "alt": "Fresh Mint Yogurt Raita",      "wide": false }
+  ],
+
+  "contact": {
+    "phone":        null,
+    "whatsapp":     null,
+    "address":      null,
+    "openingHours": null,
+    "mapsEmbedUrl": null,
+    "mapsLink":     null
+  },
+
+  "ctaBar": {
+    "enabled":  true,
+    "menuHref": "#menu"
+  }
+}

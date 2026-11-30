@@ -1,0 +1,125 @@
+{
+  "currency": "PKR",
+  "currencySymbol": "Rs",
+  "showPrices": false,
+  "categories": [
+    { "id": "biryani", "label": "Biryani" },
+    { "id": "pulao",   "label": "Pulao" },
+    { "id": "broast",  "label": "Broast" },
+    { "id": "sides",   "label": "Sides & Extras" },
+    { "id": "dessert", "label": "Dessert" },
+    { "id": "bread",   "label": "Bread" }
+  ],
+  "items": [
+    {
+      "id": "chicken-tikka-biryani",
+      "name": "Chicken Tikka Biryani",
+      "category": "biryani",
+      "description": "Tender tikka chicken cooked into fragrant, spiced basmati rice.",
+      "image": "assets/images/chicken-tikka-biryani.png",
+      "emoji": "🍛",
+      "popular": true,
+      "price": null
+    },
+    {
+      "id": "sindhi-biryani",
+      "name": "Sindhi Biryani",
+      "category": "biryani",
+      "description": "Classic Sindhi-style biryani with aromatic spices and potatoes.",
+      "image": "assets/images/sindhi-biryani.png",
+      "emoji": "🍛",
+      "popular": true,
+      "price": null
+    },
+    {
+      "id": "chicken-yakhni-pulao",
+      "name": "Chicken Yakhni Pulao",
+      "category": "pulao",
+      "description": "Delicate rice slow-cooked in rich chicken yakhni broth.",
+      "image": "assets/images/chicken-yakhni-pulao.png",
+      "emoji": "🍚",
+      "popular": true,
+      "price": null
+    },
+    {
+      "id": "broast-leg",
+      "name": "Broast Leg",
+      "category": "broast",
+      "description": "Crispy golden broasted chicken leg, juicy inside.",
+      "image": "assets/images/broast-chicken.png",
+      "emoji": "🍗",
+      "popular": true,
+      "price": null
+    },
+    {
+      "id": "broast-chest",
+      "name": "Broast Chest",
+      "category": "broast",
+      "description": "Golden fried chicken chest piece, crunchy and tender.",
+      "image": "assets/images/broast-chicken.png",
+      "emoji": "🍗",
+      "popular": false,
+      "price": null
+    },
+    {
+      "id": "fresh-salad",
+      "name": "Fresh Salad",
+      "category": "sides",
+      "description": "Crisp garden salad with fresh vegetables.",
+      "image": "assets/images/fresh-salad.png",
+      "emoji": "🥗",
+      "popular": false,
+      "price": null
+    },
+    {
+      "id": "mint-yogurt",
+      "name": "Mint Yogurt",
+      "category": "sides",
+      "description": "Cooling mint raita, made fresh daily.",
+      "image": "assets/images/mint-yogurt.png",
+      "emoji": "🥣",
+      "popular": false,
+      "price": null
+    },
+    {
+      "id": "custard",
+      "name": "Custard",
+      "category": "dessert",
+      "description": "Creamy, chilled homemade custard.",
+      "image": null,
+      "emoji": "🍮",
+      "popular": false,
+      "price": null
+    },
+    {
+      "id": "plain-naan",
+      "name": "Plain Naan",
+      "category": "bread",
+      "description": "Soft plain naan baked in the tandoor.",
+      "image": null,
+      "emoji": "🫓",
+      "popular": false,
+      "price": null
+    },
+    {
+      "id": "roghni-naan",
+      "name": "Roghni Naan",
+      "category": "bread",
+      "description": "Rich roghni naan with a golden, buttered finish.",
+      "image": null,
+      "emoji": "🫓",
+      "popular": false,
+      "price": null
+    },
+    {
+      "id": "roti",
+      "name": "Roti",
+      "category": "bread",
+      "description": "Whole-wheat roti, fresh off the tawa.",
+      "image": null,
+      "emoji": "🫓",
+      "popular": false,
+      "price": null
+    }
+  ]
+}

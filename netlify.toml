@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+# Netlify config — Mashallah Pulao Kabab
+# Free-tier static deployment
+#
+# css/style.css and js/data.js are build outputs (gitignored),
+# so Netlify runs the build before publishing.
+# ─────────────────────────────────────────────────────────────
+
+[build]
+  publish = "."
+  command = "npm ci && npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# ── Security & performance headers ───────────────────────────
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options         = "SAMEORIGIN"
+    X-Content-Type-Options  = "nosniff"
+    Referrer-Policy         = "strict-origin-when-cross-origin"
+    Permissions-Policy      = "camera=(), microphone=(), geolocation=()"
+
+# Long-cache versioned static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# JS/CSS rebuilt on deploy — long cache fine
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# JSON data — short cache so content edits show quickly
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# HTML — always fresh
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── Redirects ────────────────────────────────────────────────
+# Uncomment + replace YOUR_DOMAIN after connecting a custom domain
+# [[redirects]]
+#   from   = "https://www.YOUR_DOMAIN/*"
+#   to     = "https://YOUR_DOMAIN/:splat"
+#   status = 301
+#   force  = true

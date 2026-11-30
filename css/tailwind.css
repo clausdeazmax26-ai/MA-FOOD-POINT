@@ -1,0 +1,370 @@
+/* ============================================================
+   Mashallah Pulao Kabab — Tailwind source
+   Compiled → css/style.css via: npm run build:css
+   DO NOT edit style.css directly.
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────────────────────────────────────────
+   BASE — resets + sensible defaults
+─────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* offset anchors so sticky header doesn't cover the target */
+    scroll-padding-top: 72px;
+  }
+
+  body {
+    @apply font-body text-text bg-white antialiased overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-text leading-tight;
+  }
+
+  img {
+    /* images should never overflow their containers */
+    @apply block max-w-full;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────
+   COMPONENTS
+─────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Buttons ──────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-[11px] rounded-[6px]
+           font-body text-[15px] font-semibold whitespace-nowrap
+           transition-all duration-200 select-none;
+  }
+  .btn:focus-visible {
+    @apply outline-none ring-2 ring-offset-2 ring-red-brand;
+  }
+  .btn-primary {
+    @apply bg-red-brand text-white
+           hover:bg-red-dark hover:shadow-md hover:-translate-y-px;
+  }
+  .btn-outline {
+    @apply bg-transparent text-red-brand border-2 border-red-brand
+           hover:bg-red-light;
+  }
+
+  /* ── Eyebrow pill ─────────────────────────────────────── */
+  .eyebrow-pill {
+    @apply inline-block text-[11px] font-bold uppercase tracking-[0.12em]
+           text-red-brand px-3 py-[3px] rounded-full
+           bg-red-light border border-red-brand/20;
+  }
+
+  /* ── Desktop nav links ────────────────────────────────── */
+  .nav-link {
+    @apply block px-3 py-2 text-[14px] font-medium
+           text-white/90 rounded-[4px]
+           transition-colors duration-200;
+  }
+  .nav-link:hover,
+  .nav-link.active {
+    @apply text-white bg-white/15;
+  }
+  .nav-link:focus-visible {
+    @apply outline-none ring-1 ring-white;
+  }
+
+  /* ── Mobile nav links ─────────────────────────────────── */
+  .mobile-nav-link {
+    @apply block px-2 py-3 text-[15px] font-medium
+           text-white/90 border-b border-white/10
+           transition-all duration-200;
+  }
+  .mobile-nav-link:last-child { border-bottom: none; }
+  .mobile-nav-link:hover      { @apply text-white pl-5; }
+
+  /* ── Menu filter tabs ─────────────────────────────────── */
+  .menu-tab {
+    @apply px-5 py-[7px] rounded-full text-[13px] font-medium
+           text-muted border-[1.5px] border-border bg-white
+           whitespace-nowrap flex-shrink-0
+           transition-all duration-200;
+  }
+  .menu-tab:hover {
+    @apply text-red-brand border-red-brand bg-red-light;
+  }
+  .menu-tab--active,
+  .menu-tab[aria-selected="true"] {
+    @apply bg-red-brand text-white border-red-brand shadow-sm;
+  }
+  .menu-tab:focus-visible {
+    @apply outline-none ring-2 ring-red-brand ring-offset-1;
+  }
+
+  /* ── Cards (food + menu) ──────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl overflow-hidden
+           border border-border shadow-sm
+           transition-all duration-200
+           hover:shadow-md hover:-translate-y-0.5;
+  }
+
+  /* ── Contact info cards ───────────────────────────────── */
+  .contact-card {
+    @apply flex items-start gap-4 p-5
+           bg-offwhite border border-border
+           rounded-xl shadow-sm
+           transition-shadow duration-200 hover:shadow-md;
+  }
+
+  /* ── Footer links ─────────────────────────────────────── */
+  .footer-link {
+    @apply text-[14px] transition-all duration-200;
+    color: rgba(255,255,255,0.80);
+  }
+  .footer-link:hover { color: #fff; padding-left: 6px; }
+
+  /* ── Footer column label ──────────────────────────────── */
+  .footer-col-label {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em];
+    color: rgba(255,255,255,0.55);
+  }
+
+}
+
+/* ───────────────────────────────────────────────────────────
+   HAMBURGER  (always rendered, hidden via CSS on md+)
+─────────────────────────────────────────────────────────── */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.hamburger:hover { background: rgba(255,255,255,0.15); }
+.hamburger:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+/* Hide on desktop */
+@media (min-width: 768px) { .hamburger { display: none; } }
+
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+.hamburger.is-open .hamburger-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.is-open .hamburger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.is-open .hamburger-line:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ───────────────────────────────────────────────────────────
+   MOBILE NAV DRAWER
+   Only shown on screens < 768px (matches Tailwind md: 768px)
+─────────────────────────────────────────────────────────── */
+.mobile-nav {
+  display: none;        /* hidden on desktop */
+  overflow: hidden;
+  background: #851820;
+  max-height: 0;
+  transition: max-height 350ms ease;
+}
+/* Show only below md breakpoint */
+@media (max-width: 767px) {
+  .mobile-nav        { display: block; }
+  .mobile-nav.is-open { max-height: 500px; }
+}
+
+/* ───────────────────────────────────────────────────────────
+   HERO BADGE
+─────────────────────────────────────────────────────────── */
+.hero-badge {
+  position: absolute;
+  bottom: 1.25rem;
+  left:   1.25rem;
+  width:  68px;
+  height: 68px;
+  background: #B51F27;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(181,31,39,.22);
+  pointer-events: none;
+}
+.hero-badge-text {
+  font-size: .62rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  line-height: 1.4;
+}
+
+/* ───────────────────────────────────────────────────────────
+   MENU FILTERING — hidden state
+─────────────────────────────────────────────────────────── */
+.menu-item.hidden { display: none !important; }
+
+/* ───────────────────────────────────────────────────────────
+   GALLERY — fixed row heights so images never collapse
+   Images are inside <li> which is a grid item with explicit
+   height; img fills it with object-cover.
+─────────────────────────────────────────────────────────── */
+.gallery-grid {
+  /* row height defined here, not on individual items */
+  grid-auto-rows: 220px;
+}
+/* On mobile single-column, taller rows look better */
+@media (max-width: 639px) {
+  .gallery-grid { grid-auto-rows: 200px; }
+}
+/* gallery items stretch to fill their grid cell */
+.gallery-item {
+  height: 100%;   /* fill the grid row */
+  min-height: 0;  /* prevent overflow */
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ───────────────────────────────────────────────────────────
+   MAP PLACEHOLDER
+─────────────────────────────────────────────────────────── */
+.map-placeholder {
+  @apply w-full min-h-[360px] rounded-xl
+         bg-offwhite border-2 border-dashed border-border
+         flex flex-col items-center justify-center
+         gap-3 text-center p-8;
+}
+.map-placeholder p {
+  color: #6b6b6b;
+  font-size: .9rem;
+}
+
+/* ───────────────────────────────────────────────────────────
+   BACK TO TOP
+─────────────────────────────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right:  1.5rem;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  background: #B51F27;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(181,31,39,.25);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 200ms ease, transform 200ms ease,
+              visibility 200ms ease, background-color 200ms ease;
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+.back-to-top:hover { background: #851820; }
+.back-to-top:focus-visible { outline: 3px solid #B51F27; outline-offset: 4px; }
+
+/* On mobile lift above CTA bar */
+@media (max-width: 767px) {
+  .back-to-top { bottom: 4.5rem; }
+}
+
+/* ───────────────────────────────────────────────────────────
+   STICKY CTA BAR — mobile only
+   Always shows "Menu" button.
+   Shows Call / WhatsApp buttons when contact data is set.
+─────────────────────────────────────────────────────────── */
+.cta-bar {
+  display: none; /* hidden on desktop */
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 95;
+  background: #fff;
+  border-top: 1px solid #e8d8d9;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.10);
+  padding: 8px 12px;
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* Show only below md */
+@media (max-width: 767px) {
+  .cta-bar        { display: flex; }
+  /* Push body content above the bar */
+  body            { padding-bottom: 68px; }
+}
+
+.cta-bar-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 150ms ease, transform 150ms ease;
+  white-space: nowrap;
+}
+.cta-bar-btn:active { transform: scale(0.97); }
+
+.cta-bar-btn--menu {
+  background: #f9e5e6;
+  color: #B51F27;
+  border: 1.5px solid #e8d8d9;
+}
+.cta-bar-btn--menu:hover { background: #f0d0d1; }
+
+.cta-bar-btn--phone {
+  background: #B51F27;
+  color: #fff;
+}
+.cta-bar-btn--phone:hover { background: #851820; }
+
+.cta-bar-btn--whatsapp {
+  background: #25D366;
+  color: #fff;
+}
+.cta-bar-btn--whatsapp:hover { background: #1ebe5d; }
+
+/* ───────────────────────────────────────────────────────────
+   REDUCED MOTION
+─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
