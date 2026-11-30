@@ -1,0 +1,44 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+
+# ── Build outputs (auto-generated — do NOT commit) ───────────
+# Rebuild with: npm run build
+css/style.css
+js/data.js
+
+# ── Netlify deploy cache ──────────────────────────────────────
+.netlify/
+dist/
+
+# ── OS junk ───────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Editor / IDE ──────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Env / secrets ─────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── Stray files (images accidentally dropped in wrong folder) ─
+data/*.png
+data/*.jpg
+data/*.jpeg
+data/*.webp
+data/*.gif
